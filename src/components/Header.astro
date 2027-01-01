@@ -1,14 +1,12 @@
 ---
 import { SITE_CONFIG, whatsappLink } from '../config/site';
+import Logo from './Logo.astro';
 import WhatsAppIcon from './WhatsAppIcon.astro';
 ---
 
 <header>
   <div class="wrap nav">
-    <a class="logo logo-row" href="/" aria-label="IP TV Packages Amazon Firestick — home">
-      <span class="flame" aria-hidden="true"><i></i></span>
-      <span><small>IP TV PACKAGES</small><strong>AMAZON FIRESTICK</strong></span>
-    </a>
+    <Logo />
     <nav class="main" aria-label="Main">
       <a class="active" href="/">Home</a>
       <a href="/#pricing">Pricing</a>
@@ -19,7 +17,7 @@ import WhatsAppIcon from './WhatsAppIcon.astro';
       <span><WhatsAppIcon class="wa-icon wa-icon--green" />WhatsApp: <b>{SITE_CONFIG.phoneDisplay}</b></span>
       <span>Email: <b>{SITE_CONFIG.email}</b></span>
     </div>
-    <a class="btn btn-blue" href="/contact/">Contact</a>
+    <a class="btn btn-red" href="/contact/">Contact</a>
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="Open menu">
       <span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span>
     </button>
@@ -30,7 +28,7 @@ import WhatsAppIcon from './WhatsAppIcon.astro';
     <a href="/about/">About</a>
     <a href="/faq/">FAQ</a>
     <a href="/contact/">Contact</a>
-    <a class="btn btn-blue" href={whatsappLink('Hi, I have a question about your Firestick packages.')} target="_blank" rel="noopener noreferrer">
+    <a class="btn btn-red" href={whatsappLink('Hi, I have a question about your Firestick packages.')} target="_blank" rel="noopener noreferrer">
       <WhatsAppIcon />Chat on WhatsApp
     </a>
   </nav>

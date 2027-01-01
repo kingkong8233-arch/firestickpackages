@@ -124,7 +124,7 @@ const jsonLd = [
             Convert Any TV Into a Smart Entertainment Hub. Enjoy crystal-clear HD, Full HD, and
             4K quality for the ultimate viewing experience.
           </p>
-          <a class="btn btn-blue" href={whatsappLink('Hi, I want to buy the Fire Stick 4K package.')} target="_blank" rel="noopener noreferrer">
+          <a class="btn btn-red" href={whatsappLink('Hi, I want to buy the Fire Stick 4K package.')} target="_blank" rel="noopener noreferrer">
             <WhatsAppIcon />Buy Now
           </a>
           <div class="stats">
@@ -158,7 +158,7 @@ const jsonLd = [
           <ul class="devices" aria-label="Supported devices">
             {devices.map((d) => <li>{d}</li>)}
           </ul>
-          <a class="btn btn-blue" href={whatsappLink('Hi, I want to buy a Firestick package.')} target="_blank" rel="noopener noreferrer">
+          <a class="btn btn-red" href={whatsappLink('Hi, I want to buy a Firestick package.')} target="_blank" rel="noopener noreferrer">
             <WhatsAppIcon />Buy Now
           </a>
         </div>
@@ -185,7 +185,7 @@ const jsonLd = [
                   ))}
                 </ul>
                 {'fine' in p && p.fine && <p class="fine">{p.fine}</p>}
-                <a class="btn btn-blue" href={whatsappLink(p.whatsapp)} target="_blank" rel="noopener noreferrer">
+                <a class="btn btn-red" href={whatsappLink(p.whatsapp)} target="_blank" rel="noopener noreferrer">
                   <WhatsAppIcon />{p.cta}
                 </a>
               </article>

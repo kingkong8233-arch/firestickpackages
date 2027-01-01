@@ -1,15 +1,13 @@
 ---
 import { SITE_CONFIG } from '../config/site';
+import Logo from './Logo.astro';
 import WhatsAppIcon from './WhatsAppIcon.astro';
 ---
 
 <footer id="contact">
   <div class="wrap foot">
     <div class="footer-brand">
-      <a class="logo logo-row" href="/" aria-label="IP TV Packages Amazon Firestick — home">
-        <span class="flame" aria-hidden="true"><i></i></span>
-        <span><small>IP TV PACKAGES</small><strong>AMAZON FIRESTICK</strong></span>
-      </a>
+      <Logo idSuffix="Foot" />
       <p>Copyright © 2026 IP TV Packages Amazon Firestick. All rights reserved.</p>
       <p><WhatsAppIcon class="wa-icon wa-icon--green" />WhatsApp: <b>{SITE_CONFIG.phoneDisplay}</b> · Email: <b>{SITE_CONFIG.email}</b></p>
     </div>

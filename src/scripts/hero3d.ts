@@ -47,21 +47,21 @@ export function initHero3D(stage: HTMLElement): void {
     const camera = new THREE.PerspectiveCamera(38, 1, 0.1, 100);
     camera.position.set(0, 0.4, 11.5);
 
-    scene.add(new THREE.AmbientLight(0x8899bb, 0.9));
+    scene.add(new THREE.AmbientLight(0xaa9999, 0.9));
     const key = new THREE.DirectionalLight(0xffffff, 2.2);
     key.position.set(5, 7, 8);
     scene.add(key);
-    const rim = new THREE.PointLight(0x0088ff, 60, 30);
+    const rim = new THREE.PointLight(0xff2233, 60, 30);
     rim.position.set(-7, 3, -4);
     scene.add(rim);
-    const fill = new THREE.PointLight(0x00c2ff, 18, 25);
+    const fill = new THREE.PointLight(0xff5560, 18, 25);
     fill.position.set(6, -3, 6);
     scene.add(fill);
 
     const group = new THREE.Group();
     scene.add(group);
     const darkMetal = new THREE.MeshStandardMaterial({
-      color: 0x14171d,
+      color: 0x171717,
       roughness: 0.35,
       metalness: 0.75,
     });
@@ -88,17 +88,17 @@ export function initHero3D(stage: HTMLElement): void {
     sc.height = 600;
     const g = sc.getContext('2d')!;
     const grad = g.createLinearGradient(0, 0, 1024, 600);
-    grad.addColorStop(0, '#06182e');
-    grad.addColorStop(1, '#02060d');
+    grad.addColorStop(0, '#20060a');
+    grad.addColorStop(1, '#0a0203');
     g.fillStyle = grad;
     g.fillRect(0, 0, 1024, 600);
-    g.fillStyle = '#00a8ff';
+    g.fillStyle = '#ff2e3e';
     g.font = '900 54px Archivo, Arial, sans-serif';
     g.fillText('IPTV STREAM', 48, 84);
-    g.fillStyle = '#cfe6ff';
+    g.fillStyle = '#f5f5f5';
     g.font = '600 30px Inter, Arial, sans-serif';
     g.fillText('28,000+ channels · 4K Ultra HD', 50, 130);
-    const tileColors = ['#123a5e', '#0077e6', '#1c2733', '#1c2733', '#0e4d8f', '#1c2733'];
+    const tileColors = ['#5e1218', '#e50914', '#262626', '#262626', '#8f0a12', '#262626'];
     const labels = ['SPORTS', 'MOVIES', 'LIVE TV', 'KIDS', '4K', 'WORLD'];
     for (let i = 0; i < 6; i++) {
       const x = 48 + (i % 3) * 312;
@@ -140,8 +140,8 @@ export function initHero3D(stage: HTMLElement): void {
     const stripe = new THREE.Mesh(
       new THREE.BoxGeometry(0.64, 0.1, 0.36),
       new THREE.MeshStandardMaterial({
-        color: 0x00a8ff,
-        emissive: 0x0077e6,
+        color: 0xe50914,
+        emissive: 0xb00610,
         emissiveIntensity: 1.4,
         roughness: 0.4,
       })
@@ -153,7 +153,7 @@ export function initHero3D(stage: HTMLElement): void {
       0.42,
       0.2,
       0.04,
-      new THREE.MeshStandardMaterial({ color: 0xc9d2dd, roughness: 0.25, metalness: 1 })
+      new THREE.MeshStandardMaterial({ color: 0xd9d9d9, roughness: 0.25, metalness: 1 })
     );
     hdmi.position.y = 1.14;
     stick.add(hdmi);
@@ -166,15 +166,15 @@ export function initHero3D(stage: HTMLElement): void {
     remote.add(roundedBox(0.78, 2.5, 0.3, 0.16, blackPlastic));
     const ring = new THREE.Mesh(
       new THREE.TorusGeometry(0.27, 0.055, 16, 40),
-      new THREE.MeshStandardMaterial({ color: 0x2a3038, roughness: 0.4, metalness: 0.5 })
+      new THREE.MeshStandardMaterial({ color: 0x2e2e2e, roughness: 0.4, metalness: 0.5 })
     );
     ring.position.set(0, 0.62, 0.17);
     remote.add(ring);
     const okBtn = new THREE.Mesh(
       new THREE.CylinderGeometry(0.14, 0.14, 0.06, 28),
       new THREE.MeshStandardMaterial({
-        color: 0x0077e6,
-        emissive: 0x005bb5,
+        color: 0xb00610,
+        emissive: 0x8f060d,
         emissiveIntensity: 0.7,
         roughness: 0.4,
       })
@@ -185,7 +185,7 @@ export function initHero3D(stage: HTMLElement): void {
     for (let r = 0; r < 6; r++) {
       const b = new THREE.Mesh(
         new THREE.CylinderGeometry(0.085, 0.085, 0.05, 20),
-        new THREE.MeshStandardMaterial({ color: 0x232830, roughness: 0.5, metalness: 0.3 })
+        new THREE.MeshStandardMaterial({ color: 0x262626, roughness: 0.5, metalness: 0.3 })
       );
       b.rotation.x = Math.PI / 2;
       b.position.set(r % 2 === 0 ? -0.19 : 0.19, -0.05 - Math.floor(r / 2) * 0.34, 0.17);
@@ -207,8 +207,8 @@ export function initHero3D(stage: HTMLElement): void {
     pc.width = pc.height = 64;
     const pg = pc.getContext('2d')!;
     const pgrad = pg.createRadialGradient(32, 32, 0, 32, 32, 32);
-    pgrad.addColorStop(0, 'rgba(120,200,255,1)');
-    pgrad.addColorStop(1, 'rgba(120,200,255,0)');
+    pgrad.addColorStop(0, 'rgba(255,80,90,1)');
+    pgrad.addColorStop(1, 'rgba(255,80,90,0)');
     pg.fillStyle = pgrad;
     pg.fillRect(0, 0, 64, 64);
     const particles = new THREE.Points(
