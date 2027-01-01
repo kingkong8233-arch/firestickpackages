@@ -1,7 +1,7 @@
 ---
 /** Blog article — full text copied from firestickpackagesstore.uk (SSG). */
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { SITE_CONFIG } from '../../config/site';
+import { SITE_CONFIG, whatsappLink } from '../../config/site';
 import WhatsAppIcon from '../../components/WhatsAppIcon.astro';
 import content from '../../data/site-content.json';
 
@@ -62,13 +62,14 @@ const jsonLd = [
           <h3>Comments ({post.comments})</h3>
           <p>No comments yet. Be the first to share your thoughts!</p>
           <p>
-            <button
+            <a
               class="btn btn-blue"
-              type="button"
-              data-whatsapp={`Hi, I have a question about "${post.title}".`}
+              href={whatsappLink(`Hi, I have a question about "${post.title}".`)}
+              target="_blank"
+              rel="noopener noreferrer"
             >
               <WhatsAppIcon />Ask us on WhatsApp
-            </button>
+            </a>
           </p>
         </article>
       </div>
