@@ -9,8 +9,8 @@
 export const SITE_CONFIG = {
   name: 'IP TV Packages Amazon Firestick',
   url: 'https://firestickpackagesstore.co.uk',
-  phoneDisplay: '[NEW NUMBER]',
-  whatsappNumber: '',
+  phoneDisplay: '+1 (442) 367-5565',
+  whatsappNumber: '14423675565',
   email: '[NEW EMAIL]',
 } as const;
 

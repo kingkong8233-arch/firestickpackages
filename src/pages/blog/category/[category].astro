@@ -44,7 +44,7 @@ const posts = content.posts.filter((p) => category.postSlugs.includes(p.slug));
               {posts.map((p) => (
                 <article class="post">
                   <a href={`/blog/${p.slug}/`}>
-                    <img src={p.img} alt={p.alt} width="1200" height="675" loading="lazy" decoding="async" />
+                    <img src={p.img.replace('.webp', '-square.webp')} alt={p.alt} width="800" height="800" loading="lazy" decoding="async" />
                   </a>
                   <div>
                     <p class="post-meta">

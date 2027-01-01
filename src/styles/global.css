@@ -1,6 +1,6 @@
 :root{--bg:#050505;--panel:#101216;--panel2:#161a21;--line:#232833;--text:#f5f7fa;--muted:#aab3c0;--blue:#0077e6;--cyan:#00a8ff;--green:#25d366}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
-a{color:inherit}img{max-width:100%;display:block}
+a{color:inherit}img{max-width:100%;height:auto;display:block}
 .wrap{width:min(1220px,92%);margin:0 auto}
 header{position:sticky;top:0;z-index:50;background:rgba(5,5,5,.92);backdrop-filter:blur(12px);border-bottom:1px solid #1b1f27}
 .nav{display:flex;align-items:center;gap:28px;min-height:76px}
@@ -53,7 +53,7 @@ h2{font-size:clamp(2rem,4.4vw,3.4rem);font-weight:900;text-transform:uppercase}
 .stat b{font-family:Archivo,sans-serif;font-size:2rem;color:var(--cyan);display:block}
 .stat span{color:var(--muted)}
 .best{background:#08090b;border-block:1px solid #171b22}
-.best img{border-radius:16px;aspect-ratio:3/2;object-fit:cover;width:100%}
+.best img{border-radius:16px;aspect-ratio:3/2;object-fit:cover;width:100%;height:auto}
 .channels{font-family:Archivo,sans-serif;font-size:clamp(1.7rem,3.4vw,2.5rem);font-weight:900;margin:22px 0 8px}
 .devices{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0 32px;padding:0;list-style:none}
 .devices li{border:1px solid var(--line);background:var(--panel);padding:10px 16px;border-radius:999px;font-weight:600}
@@ -72,7 +72,7 @@ h2{font-size:clamp(2rem,4.4vw,3.4rem);font-weight:900;text-transform:uppercase}
 .blog{background:#08090b;border-block:1px solid #171b22}
 .blog-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:42px}
 .post{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden}
-.post img{width:100%;aspect-ratio:3/2;object-fit:cover}
+.post img{width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;object-position:center}
 .post div{padding:24px}.post h3{margin:0 0 12px;font-size:1.22rem;line-height:1.35}
 .post p{color:var(--muted);line-height:1.65}
 .readmore{background:none;border:0;color:var(--cyan);font-weight:800;letter-spacing:.06em;cursor:pointer;padding:10px 0;min-height:40px}

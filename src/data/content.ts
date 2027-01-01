@@ -72,10 +72,10 @@ export interface Post {
 export const posts: Post[] = [
   {
     slug: 'premium-iptv-tiers-guide',
-    img: '/images/blog-tiers.jpg',
+    img: '/images/blog-tiers.webp',
     alt: 'Netflix Tiers',
-    width: 1000,
-    height: 667,
+    width: 800,
+    height: 800,
     title: 'The Ultimate Guide to Premium IPTV Tiers 2026',
     description:
       'Everything you need to know about premium IPTV pricing tiers, streaming quality and new features — from the free 24-hour trial to the £58 yearly plan.',
@@ -87,10 +87,10 @@ export const posts: Post[] = [
   },
   {
     slug: 'discover-hidden-gems-premium-iptv',
-    img: '/images/blog-gems.jpg',
+    img: '/images/blog-gems.webp',
     alt: 'Hidden Gems',
-    width: 1000,
-    height: 667,
+    width: 800,
+    height: 800,
     title: 'Discover Hidden Gems on Premium IPTV',
     description:
       'Top underrated movies and series to stream this month from 28,000+ live channels, movies and international content in HD and 4K Ultra HD.',
@@ -102,10 +102,10 @@ export const posts: Post[] = [
   },
   {
     slug: '4k-ultra-hd-streaming-is-your-tv-ready',
-    img: '/images/blog-4k.jpg',
+    img: '/images/blog-4k.webp',
     alt: '4K Streaming',
-    width: 1000,
-    height: 667,
+    width: 800,
+    height: 800,
     title: '4K Ultra HD Streaming: Is Your TV Ready?',
     description:
       'The technical requirements you need to enjoy IPTV streams in perfect 4K Ultra HD quality — TV, HDMI and broadband checks explained.',
