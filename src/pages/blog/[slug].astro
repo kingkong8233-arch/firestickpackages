@@ -52,7 +52,7 @@ const jsonLd = [
           <a class="backlink" href="/blog/">← Our Blog</a>
           <h1>{post.title}</h1>
           <p class="post-meta">
-            <a href={`/blog/category/${post.category.toLowerCase()}/`}>{post.category}</a>
+            {post.category}
             · <time datetime={post.dateISO}>{post.dateDisplay}</time>
           </p>
           <img src={post.img} alt={post.alt} width={post.width} height={post.height} decoding="async" />

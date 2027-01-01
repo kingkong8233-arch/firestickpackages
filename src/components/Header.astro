@@ -1,5 +1,5 @@
 ---
-import { SITE_CONFIG } from '../config/site';
+import { SITE_CONFIG, whatsappLink } from '../config/site';
 import WhatsAppIcon from './WhatsAppIcon.astro';
 ---
 
@@ -20,5 +20,41 @@ import WhatsAppIcon from './WhatsAppIcon.astro';
       <span>Email: <b>{SITE_CONFIG.email}</b></span>
     </div>
     <a class="btn btn-blue" href="/contact/">Contact</a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="Open menu">
+      <span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span>
+    </button>
   </div>
+  <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile" hidden>
+    <a href="/">Home</a>
+    <a href="/blog/">Blog</a>
+    <a href="/about/">About</a>
+    <a href="/faq/">FAQ</a>
+    <a href="/contact/">Contact</a>
+    <a class="btn btn-blue" href={whatsappLink('Hi, I have a question about your Firestick packages.')} target="_blank" rel="noopener noreferrer">
+      <WhatsAppIcon />Chat on WhatsApp
+    </a>
+  </nav>
 </header>
+
+<script>
+  const toggle = document.querySelector('.menu-toggle');
+  const mobileNav = document.getElementById('mobile-nav');
+  if (toggle && mobileNav) {
+    const close = () => {
+      mobileNav.hidden = true;
+      toggle.setAttribute('aria-expanded', 'false');
+      toggle.setAttribute('aria-label', 'Open menu');
+    };
+    toggle.addEventListener('click', () => {
+      const open = mobileNav.hidden;
+      mobileNav.hidden = !open;
+      toggle.setAttribute('aria-expanded', String(open));
+      toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    });
+    mobileNav.querySelectorAll('a').forEach((a) => a.addEventListener('click', close));
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !mobileNav.hidden) { close(); toggle.focus(); }
+    });
+    window.addEventListener('resize', () => { if (window.innerWidth > 760) close(); });
+  }
+</script>

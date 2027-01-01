@@ -63,7 +63,6 @@ src/
   pages/[page].astro    about / faq / contact / terms / privacy / disclaimer
   pages/blog/index.astro           blog index (all 12 articles)
   pages/blog/[slug].astro          static blog article pages
-  pages/blog/category/[category].astro  tutorials/news/reviews/education/politics
   data/site-content.json  ALL content copied from firestickpackagesstore.uk:
                           every page + blog article in full, titles, meta
                           descriptions, keywords and Open Graph tags

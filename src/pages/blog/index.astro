@@ -34,14 +34,6 @@ const jsonLd = [
       <div class="wrap">
         <h1 class="page-h1">Our Blog</h1>
         <p class="lead">Read the latest news and updates</p>
-        <nav class="cat-nav" aria-label="Blog categories">
-          <a class="active" href="/blog/">All Categories</a>
-          {
-            content.categories.map((c) => (
-              <a href={`/blog/category/${c.slug}/`}>{c.name}</a>
-            ))
-          }
-        </nav>
         <div class="blog-grid">
           {
             content.posts.map((p) => (
