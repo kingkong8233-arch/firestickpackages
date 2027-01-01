@@ -2,6 +2,7 @@
 /** Blog article — full text copied from firestickpackagesstore.uk (SSG). */
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { SITE_CONFIG } from '../../config/site';
+import WhatsAppIcon from '../../components/WhatsAppIcon.astro';
 import content from '../../data/site-content.json';
 
 export function getStaticPaths() {
@@ -66,7 +67,7 @@ const jsonLd = [
               type="button"
               data-whatsapp={`Hi, I have a question about "${post.title}".`}
             >
-              Ask us on WhatsApp
+              <WhatsAppIcon />Ask us on WhatsApp
             </button>
           </p>
         </article>

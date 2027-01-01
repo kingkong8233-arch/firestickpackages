@@ -6,6 +6,7 @@
  */
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Hero3D from '../components/Hero3D.astro';
+import WhatsAppIcon from '../components/WhatsAppIcon.astro';
 import { SITE_CONFIG } from '../config/site';
 import { features, plans, devices, posts } from '../data/content';
 import siteContent from '../data/site-content.json';
@@ -77,7 +78,7 @@ const jsonLd = [
               type="button"
               data-whatsapp="Hi, I want to start the 24 hours free trial."
             >
-              Start Free Trial
+              <WhatsAppIcon />Start Free Trial
             </button>
           </div>
           <p class="hero-note">
@@ -132,7 +133,7 @@ const jsonLd = [
             type="button"
             data-whatsapp="Hi, I want to buy the Fire Stick 4K package."
           >
-            Buy Now
+            <WhatsAppIcon />Buy Now
           </button>
           <div class="stats">
             <div class="stat"><b>100%</b><span>UK Based</span></div>
@@ -170,7 +171,7 @@ const jsonLd = [
             type="button"
             data-whatsapp="Hi, I want to buy a Firestick package."
           >
-            ● Buy Now ●
+            <WhatsAppIcon />Buy Now
           </button>
         </div>
       </div>
@@ -201,7 +202,7 @@ const jsonLd = [
                   type="button"
                   data-whatsapp={p.whatsapp}
                 >
-                  {p.cta}
+                  <WhatsAppIcon />{p.cta}
                 </button>
               </article>
             ))
@@ -271,7 +272,7 @@ const jsonLd = [
               you.
             </p>
             <p class="contact-lines">
-              WhatsApp / Phone: <b>{SITE_CONFIG.phoneDisplay}</b><br />
+              <WhatsAppIcon class="wa-icon wa-icon--green" />WhatsApp / Phone: <b>{SITE_CONFIG.phoneDisplay}</b><br />
               Email: <b>{SITE_CONFIG.email}</b>
             </p>
           </div>
@@ -281,7 +282,7 @@ const jsonLd = [
               type="button"
               data-whatsapp="Hi, I have a question about your Firestick packages."
             >
-              Chat on WhatsApp
+              <WhatsAppIcon />Chat on WhatsApp
             </button>
             <button class="btn btn-outline" type="button" id="emailBtn">Send an Email</button>
           </div>

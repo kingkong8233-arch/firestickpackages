@@ -1,5 +1,6 @@
 ---
 import { SITE_CONFIG } from '../config/site';
+import WhatsAppIcon from './WhatsAppIcon.astro';
 ---
 
 <footer id="contact">
@@ -10,7 +11,7 @@ import { SITE_CONFIG } from '../config/site';
         <span><small>IP TV PACKAGES</small><strong>AMAZON FIRESTICK</strong></span>
       </a>
       <p>Copyright © 2026 IP TV Packages Amazon Firestick. All rights reserved.</p>
-      <p>WhatsApp: <b>{SITE_CONFIG.phoneDisplay}</b> · Email: <b>{SITE_CONFIG.email}</b></p>
+      <p><WhatsAppIcon class="wa-icon wa-icon--green" />WhatsApp: <b>{SITE_CONFIG.phoneDisplay}</b> · Email: <b>{SITE_CONFIG.email}</b></p>
     </div>
     <nav class="footer-links" aria-label="Footer">
       <a href="/about/">About Us</a>

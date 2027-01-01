@@ -11,7 +11,7 @@ export const SITE_CONFIG = {
   url: 'https://firestickpackagesstore.co.uk',
   phoneDisplay: '+1 (442) 367-5565',
   whatsappNumber: '14423675565',
-  email: '[NEW EMAIL]',
+  email: 'stickpackages@gmail.com',
 } as const;
 
 /** Build a wa.me link, or null while the new number is still a placeholder. */

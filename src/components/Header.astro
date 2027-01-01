@@ -1,5 +1,6 @@
 ---
 import { SITE_CONFIG } from '../config/site';
+import WhatsAppIcon from './WhatsAppIcon.astro';
 ---
 
 <header>
@@ -15,7 +16,7 @@ import { SITE_CONFIG } from '../config/site';
       <a href="/contact/">Contact</a>
     </nav>
     <div class="head-contact" aria-label="Contact details">
-      <span>WhatsApp: <b>{SITE_CONFIG.phoneDisplay}</b></span>
+      <span><WhatsAppIcon class="wa-icon wa-icon--green" />WhatsApp: <b>{SITE_CONFIG.phoneDisplay}</b></span>
       <span>Email: <b>{SITE_CONFIG.email}</b></span>
     </div>
     <a class="btn btn-blue" href="/contact/">Contact</a>
