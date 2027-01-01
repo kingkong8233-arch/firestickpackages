@@ -1,6 +1,7 @@
 ---
 /** Blog index — all 12 articles copied from firestickpackagesstore.uk/blog/ */
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import CategoryNav from '../../components/CategoryNav.astro';
 import { SITE_CONFIG } from '../../config/site';
 import content from '../../data/site-content.json';
 
@@ -34,6 +35,7 @@ const jsonLd = [
       <div class="wrap">
         <h1 class="page-h1">Our Blog</h1>
         <p class="lead">Read the latest news and updates</p>
+        <CategoryNav />
         <div class="blog-grid">
           {
             content.posts.map((p) => (

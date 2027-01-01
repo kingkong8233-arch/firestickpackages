@@ -3,6 +3,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { SITE_CONFIG, whatsappLink } from '../../config/site';
 import WhatsAppIcon from '../../components/WhatsAppIcon.astro';
+import { categorySlug } from '../../data/categories';
 import content from '../../data/site-content.json';
 
 export function getStaticPaths() {
@@ -52,7 +53,7 @@ const jsonLd = [
           <a class="backlink" href="/blog/">← Our Blog</a>
           <h1>{post.title}</h1>
           <p class="post-meta">
-            {post.category}
+            <a href={`/blog/category/${categorySlug(post.category)}/`}>{post.category}</a>
             · <time datetime={post.dateISO}>{post.dateDisplay}</time>
           </p>
           <img src={post.img} alt={post.alt} width={post.width} height={post.height} decoding="async" />

@@ -148,6 +148,7 @@ dialog p{color:var(--muted);line-height:1.75}
 .cat-nav{display:flex;flex-wrap:wrap;gap:10px;margin:28px 0 6px}
 .cat-nav a{border:1px solid var(--line);background:var(--panel);padding:9px 16px;border-radius:999px;font-weight:600;text-decoration:none}
 .cat-nav a.active{background:var(--red);border-color:var(--red);color:#fff}
+.cat-empty{margin-top:42px}.cat-empty a{color:var(--red-bright);font-weight:700;text-decoration:none}.cat-empty a:hover{color:#fff}
 .post-meta{color:var(--red-bright);font-weight:600;font-size:.9rem;margin:0 0 8px}
 .post-meta a{color:var(--red-bright)}
 .article-lead{font-style:italic;border-left:4px solid var(--red);padding-left:18px}

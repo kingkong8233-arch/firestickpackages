@@ -1,5 +1,6 @@
 ---
 import { SITE_CONFIG } from '../config/site';
+import { categories } from '../data/categories';
 import Logo from './Logo.astro';
 import WhatsAppIcon from './WhatsAppIcon.astro';
 ---
@@ -20,6 +21,9 @@ import WhatsAppIcon from './WhatsAppIcon.astro';
       <a href="/privacy-policy/">Privacy Policy</a>
       <a href="/disclaimer/">Disclaimer</a>
       <a href="/contact/">Contact</a>
+    </nav>
+    <nav class="footer-links footer-cats" aria-label="Blog categories">
+      {categories.map((c) => <a href={`/blog/category/${c.slug}/`}>{c.name}</a>)}
     </nav>
   </div>
 </footer>
