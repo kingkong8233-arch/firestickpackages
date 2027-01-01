@@ -132,5 +132,51 @@ const ogImage = new URL(image, SITE_CONFIG.url).href;
         btn.addEventListener('click', () => btn.closest('.faq-item')?.classList.toggle('active'));
       });
     </script>
+<script>
+(function(){
+  "use strict";
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  if (!("IntersectionObserver" in window)) return;
+  var seen = [];
+  function mark(el, dir, delay){
+    if (!el || seen.indexOf(el) > -1) return;
+    seen.push(el);
+    el.classList.add("rv", dir);
+    if (delay) el.style.setProperty("--d", delay + "ms");
+  }
+  function markAll(sel, dir, stagger){
+    document.querySelectorAll(sel).forEach(function(el){
+      var i = stagger && el.parentElement ? Array.prototype.indexOf.call(el.parentElement.children, el) : 0;
+      mark(el, dir, Math.min(i, 7) * 80);
+    });
+  }
+  /* Hero: copy slides from the left, stage from the right on load */
+  markAll(".hero-grid > div:first-child > *", "rv-l", true);
+  markAll(".hero-grid .stage", "rv-r", false);
+  /* Section headings */
+  markAll("section .kicker, .prose .faq-category-title", "rv-l", false);
+  markAll("section h2, .page-h1, .prose h1", "rv-l", false);
+  markAll("section .lead", "rv-b", false);
+  /* Two-column splits: left block from left, right block from right */
+  document.querySelectorAll(".split").forEach(function(s){
+    if (s.children[0]) mark(s.children[0], "rv-l", 0);
+    if (s.children[1]) mark(s.children[1], "rv-r", 120);
+  });
+  /* Cards and list items rise in, staggered */
+  markAll(".feature, .plan, .post, .stat, .contact-card, .devices li", "rv-b", true);
+  markAll(".faq details, .prose .faq-item", "rv-l", true);
+  markAll(".contact-box, .contact-form, .cat-nav, .article img", "rv-b", false);
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if (en.isIntersecting){
+        var el = en.target;
+        el.classList.add("rv-in"); io.unobserve(el);
+        setTimeout(function(){ el.classList.remove("rv","rv-l","rv-r","rv-b","rv-z","rv-in"); el.style.removeProperty("--d"); }, 1600);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: "0px 0px 10% 0px" });
+  seen.forEach(function(el){ io.observe(el); });
+})();
+</script>
   </body>
 </html>

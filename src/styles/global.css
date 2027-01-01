@@ -180,3 +180,109 @@ body{overflow-x:clip}
  .plan{padding:28px 22px}
  .contact-card-value--phone{font-size:1rem}
 }
+
+/* ===== Pricing cards (reference layout, Netflix Red) + hover + scroll reveal ===== */
+section[id]{scroll-margin-top:92px}
+html,body,main,section{overflow-x:clip}
+.pricing-grid{gap:22px;margin-top:56px;align-items:stretch}
+.plan{background:linear-gradient(180deg,#1a1a1a,#141414);border:1px solid #333;border-radius:10px;padding:40px 26px 28px;box-shadow:0 14px 34px rgba(0,0,0,.35)}
+.plan:nth-child(1){margin-top:48px}.plan:nth-child(2){margin-top:32px}.plan:nth-child(3){margin-top:16px}.plan:nth-child(4){margin-top:0}
+.plan.popular{transform:none;border-color:var(--red);background:linear-gradient(180deg,rgba(229,9,20,.16),#161616 58%)}
+.plan:nth-child(4){border-color:rgba(229,9,20,.75);background:linear-gradient(180deg,#2b0c10,#18090b 70%)}
+.tag{top:-14px;background:var(--red);color:#fff;text-transform:uppercase;letter-spacing:.05em;font-size:.78rem;font-weight:800;padding:7px 18px;box-shadow:0 8px 20px rgba(229,9,20,.45)}
+.tag.offer{background:#ffb400;color:#141414;box-shadow:0 8px 20px rgba(255,180,0,.35)}
+.plan h3{color:#d8d8d8;font-size:1.18rem;margin:2px 0 14px}
+.price{color:#fff;font-size:2.95rem;line-height:1}
+.duration{color:#f2f2f2;font-weight:600;font-size:.96rem;margin:14px 0 0;padding-bottom:26px;border-bottom:1px solid #333}
+.plan ul{margin:26px 0 30px;gap:15px;color:#e6e6e6;font-size:.98rem}
+.plan li::before{color:var(--red-bright)}
+.plan .btn{border-radius:5px;padding:15px 18px}
+.plan:nth-child(2) .btn{background:transparent;border:1px solid var(--red);color:#fff}
+.plan .fine{color:#ffb400;text-transform:uppercase;font-weight:800;font-size:.8rem;letter-spacing:.03em;line-height:1.65;margin:-14px 0 22px}
+
+/* Nav underline that grows on hover (reference) */
+nav.main a{position:relative;padding:10px 2px;transition:color .25s ease}
+nav.main a::after{content:"";position:absolute;left:0;right:0;bottom:2px;height:3px;border-radius:3px;background:linear-gradient(90deg,#fff,var(--red));transform:scaleX(0);transform-origin:left;transition:transform .35s cubic-bezier(.22,.61,.36,1)}
+nav.main a:hover,nav.main a:focus-visible{color:#fff}
+nav.main a:hover::after,nav.main a:focus-visible::after,nav.main a.active::after{transform:scaleX(1)}
+nav.main a.active{color:#fff;border-bottom:0}
+.mobile-nav a{position:relative;transition:background .25s ease,color .25s ease,padding-left .25s ease}
+.mobile-nav a:not(.btn)::after{content:"";position:absolute;left:12px;bottom:7px;width:34px;height:3px;border-radius:3px;background:var(--red);transform:scaleX(0);transform-origin:left;transition:transform .3s ease}
+.mobile-nav a:not(.btn):hover,.mobile-nav a:not(.btn):focus-visible{background:var(--panel2);padding-left:18px}
+.mobile-nav a:not(.btn):hover::after,.mobile-nav a:not(.btn):focus-visible::after{transform:scaleX(1)}
+
+/* Hover effects everywhere */
+a,button{transition:color .25s ease,background-color .25s ease,border-color .25s ease}
+.btn{position:relative;overflow:hidden;transition:transform .25s ease,box-shadow .25s ease,background-color .25s ease,border-color .25s ease,color .25s ease}
+.btn::after{content:"";position:absolute;top:0;bottom:0;left:-80%;width:55%;background:linear-gradient(105deg,transparent,rgba(255,255,255,.35),transparent);transform:skewX(-20deg);transition:left .55s ease;pointer-events:none}
+.btn:hover::after,.btn:focus-visible::after{left:130%}
+.btn-red:hover,.btn-red:focus-visible{background:#f6121d;box-shadow:0 12px 28px rgba(229,9,20,.45)}
+.btn-white:hover,.btn-white:focus-visible{background:#e6e6e6;box-shadow:0 12px 28px rgba(255,255,255,.18)}
+.btn-outline:hover,.btn-outline:focus-visible{border-color:var(--red-bright);color:#fff;box-shadow:0 12px 28px rgba(229,9,20,.3)}
+.btn-green:hover,.btn-green:focus-visible{box-shadow:0 12px 28px rgba(37,211,102,.35)}
+.plan:nth-child(2) .btn:hover,.plan:nth-child(2) .btn:focus-visible{background:var(--red)}
+.logo .logo-mark{transition:transform .35s cubic-bezier(.22,.61,.36,1),filter .35s ease}
+.logo:hover .logo-mark,.logo:focus-visible .logo-mark{transform:scale(1.08) rotate(-4deg);filter:drop-shadow(0 8px 20px rgba(229,9,20,.7))}
+.badge{transition:transform .25s ease,border-color .25s ease,background .25s ease}
+.plan,.feature,.stat,.post,.contact-card,.faq details,.prose .faq-item,.device-img,.contact-box{transition:transform .35s cubic-bezier(.22,.61,.36,1),border-color .35s ease,box-shadow .35s ease,background-color .35s ease}
+.feature .ic{transition:transform .35s cubic-bezier(.22,.61,.36,1),background .35s ease}
+.post img,.best img,.device-img img,.article img{transition:transform .6s cubic-bezier(.22,.61,.36,1)}
+.devices li{transition:transform .25s ease,border-color .25s ease,background .25s ease,color .25s ease}
+.readmore{transition:color .25s ease,transform .25s ease,letter-spacing .25s ease}
+.readmore:hover,.readmore:focus-visible{color:#fff;transform:translateX(4px)}
+.cat-nav a,.cat-nav button,.stage-controls button,.menu-toggle{transition:transform .25s ease,background .25s ease,border-color .25s ease,color .25s ease}
+.cat-nav a:hover,.cat-nav button:hover,.stage-controls button:hover,.menu-toggle:hover{border-color:var(--red-bright);color:#fff}
+.footer-links a,.foot-links a,footer a{position:relative;transition:color .25s ease,transform .25s ease}
+.footer-links a:hover,.foot-links a:hover,.footer-links a:focus-visible,.foot-links a:focus-visible{color:var(--red-bright);transform:translateX(3px)}
+.prose a:hover,.contact-lines a:hover{color:#fff}
+.contact-form input,.contact-form textarea{transition:border-color .25s ease,box-shadow .25s ease}
+.contact-form input:focus,.contact-form textarea:focus{outline:none;border-color:var(--red-bright);box-shadow:0 0 0 3px rgba(229,9,20,.25)}
+.faq summary,.prose .faq-question{transition:color .25s ease}
+.faq summary:hover,.prose .faq-question:hover{color:var(--red-bright)}
+:focus-visible{outline:2px solid var(--red-bright);outline-offset:3px}
+.wa-float{transition:transform .3s cubic-bezier(.22,.61,.36,1),box-shadow .3s ease;animation:waPulse 2.6s ease-out infinite}
+@keyframes waPulse{0%{box-shadow:0 10px 28px rgba(0,0,0,.5),0 0 0 0 rgba(37,211,102,.45)}70%{box-shadow:0 10px 28px rgba(0,0,0,.5),0 0 0 16px rgba(37,211,102,0)}100%{box-shadow:0 10px 28px rgba(0,0,0,.5),0 0 0 0 rgba(37,211,102,0)}}
+
+@media(hover:hover){
+ .btn:hover{transform:translateY(-2px) scale(1.02)}
+ .btn:active{transform:translateY(0) scale(.99)}
+ .badge:hover{transform:translateX(4px);background:#171717}
+ .plan:hover{transform:translateY(-10px);border-color:var(--red-bright);box-shadow:0 26px 50px rgba(0,0,0,.55),0 0 0 1px rgba(255,75,87,.35),0 18px 44px rgba(229,9,20,.28)}
+ .plan:hover .price{color:var(--red-bright)}
+ .price{transition:color .3s ease}
+ .feature:hover,.stat:hover,.contact-card:hover{transform:translateY(-7px);border-color:rgba(255,75,87,.65);box-shadow:0 20px 40px rgba(0,0,0,.5),0 14px 34px rgba(229,9,20,.22)}
+ .feature:hover .ic{transform:scale(1.12) rotate(-6deg);background:rgba(229,9,20,.28)}
+ .post:hover{transform:translateY(-8px);border-color:rgba(255,75,87,.65);box-shadow:0 24px 46px rgba(0,0,0,.55),0 16px 38px rgba(229,9,20,.22)}
+ .post:hover img{transform:scale(1.07)}
+ .best img:hover,.device-img:hover img,.article img:hover{transform:scale(1.03)}
+ .device-img:hover,.contact-box:hover{border-color:rgba(255,75,87,.6);box-shadow:0 22px 44px rgba(0,0,0,.5),0 16px 38px rgba(229,9,20,.2)}
+ .devices li:hover{transform:translateY(-3px);border-color:var(--red-bright);background:rgba(229,9,20,.14);color:#fff}
+ .faq details:hover,.prose .faq-item:hover{border-color:rgba(255,75,87,.55)}
+ .cat-nav a:hover,.cat-nav button:hover,.stage-controls button:hover{transform:translateY(-2px)}
+ .menu-toggle:hover{transform:scale(1.05)}
+ .wa-float:hover{transform:scale(1.12) rotate(6deg)}
+}
+.plan:focus-within{border-color:var(--red-bright);box-shadow:0 0 0 1px rgba(255,75,87,.4),0 18px 40px rgba(229,9,20,.25)}
+.post:focus-within,.feature:focus-within,.contact-card:focus-visible{border-color:var(--red-bright)}
+
+/* Scroll reveal: slide in from left / right / bottom (JS adds .rv, so no-JS stays visible) */
+.rv{opacity:0;transition:opacity .75s ease,transform .75s cubic-bezier(.22,.61,.36,1),border-color .35s ease,box-shadow .35s ease;transition-delay:var(--d,0ms)}
+.rv-l{transform:translateX(-58px)}.rv-r{transform:translateX(58px)}.rv-b{transform:translateY(46px)}.rv-z{transform:scale(.93)}
+.rv.rv-in{opacity:1;transform:none;transition-delay:0ms,0ms,0ms,0ms}
+@media(hover:hover){.plan.rv-in:hover{transform:translateY(-10px)}.feature.rv-in:hover,.stat.rv-in:hover,.contact-card.rv-in:hover{transform:translateY(-7px)}.post.rv-in:hover{transform:translateY(-8px)}.devices li.rv-in:hover{transform:translateY(-3px)}}
+
+@media(max-width:980px){
+ .pricing-grid{row-gap:38px}
+ .plan:nth-child(1),.plan:nth-child(2),.plan:nth-child(3),.plan:nth-child(4){margin-top:0}
+}
+@media(max-width:760px){
+ .pricing-grid{gap:36px;margin-top:44px}
+ .plan{padding:36px 24px 26px}
+ .rv-l{transform:translateX(-22px)}.rv-r{transform:translateX(22px)}.rv-b{transform:translateY(34px)}
+}
+@media(prefers-reduced-motion:reduce){
+ .rv{opacity:1!important;transform:none!important;transition:none!important}
+ .wa-float{animation:none}
+ *,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important}
+}
+
