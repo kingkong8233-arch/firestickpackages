@@ -18,6 +18,7 @@ export const plans = [
     priceValue: '0',
     duration: '24 Hours Free Trial',
     cta: 'Start Trial',
+    whatsapp: 'Hi, I want to start the 24 hours free trial.',
     features: ['HD Streaming', 'All Channels Access', 'Simultaneous Screens'],
   },
   {
@@ -26,6 +27,7 @@ export const plans = [
     priceValue: '19',
     duration: '1 Month Subscription',
     cta: 'Subscribe Now',
+    whatsapp: 'Hi, I want the Basic package (1 month, £19).',
     features: ['HD Streaming', '4K Ultra HD', 'Simultaneous Screens', 'Mobile Downloads'],
   },
   {
@@ -35,6 +37,7 @@ export const plans = [
     duration: '6 Months Subscription',
     cta: 'Subscribe Now',
     tag: 'Most Popular',
+    whatsapp: 'Hi, I want the Standard package (6 months, £34).',
     popular: true,
     features: ['HD Streaming', '4K Ultra HD', 'Simultaneous Screens', 'Mobile Downloads'],
   },
@@ -45,6 +48,7 @@ export const plans = [
     duration: '1 Year Subscription',
     cta: 'Subscribe Now',
     tag: 'Special Offer',
+    whatsapp: 'Hi, I want the Premium package (1 year, £58).',
     tagClass: 'offer',
     fine: '* If any buy 1 year subscription 1st time 2 month subscription is free',
     features: ['HD Streaming', '4K Ultra HD', 'Simultaneous Screens', 'Mobile Downloads'],
@@ -69,7 +73,7 @@ export const posts: Post[] = [
   {
     slug: 'premium-iptv-tiers-guide',
     img: '/images/blog-tiers.jpg',
-    alt: 'Person watching streaming tiers on a TV',
+    alt: 'Netflix Tiers',
     width: 1000,
     height: 667,
     title: 'The Ultimate Guide to Premium IPTV Tiers 2026',
@@ -84,7 +88,7 @@ export const posts: Post[] = [
   {
     slug: 'discover-hidden-gems-premium-iptv',
     img: '/images/blog-gems.jpg',
-    alt: 'Cinema screen showing a film',
+    alt: 'Hidden Gems',
     width: 1000,
     height: 667,
     title: 'Discover Hidden Gems on Premium IPTV',
@@ -99,7 +103,7 @@ export const posts: Post[] = [
   {
     slug: '4k-ultra-hd-streaming-is-your-tv-ready',
     img: '/images/blog-4k.jpg',
-    alt: 'Gaming and streaming setup in 4K',
+    alt: '4K Streaming',
     width: 1000,
     height: 667,
     title: '4K Ultra HD Streaming: Is Your TV Ready?',
@@ -112,27 +116,3 @@ export const posts: Post[] = [
     ],
   },
 ];
-
-/** Visible FAQ section — the same Q&As are emitted as FAQPage JSON-LD. */
-export const faqs = [
-  {
-    q: 'How do I start the free trial?',
-    a: 'Message us on WhatsApp and ask for the free 24-hour trial. Activation is instant, and the trial includes HD streaming with access to all channels.',
-  },
-  {
-    q: 'How much do the Firestick packages cost?',
-    a: 'Basic is £19 for 1 month, Standard is £34 for 6 months and Premium is £58 for 1 year. If you buy the 1 year subscription for the first time, 2 months are free.',
-  },
-  {
-    q: 'Which devices can I watch on?',
-    a: 'You can stream on Smart TV, Web Player, iOS, Android, consoles and Windows, as well as with the Amazon Fire Stick 4K on any TV.',
-  },
-  {
-    q: 'What picture quality do I get?',
-    a: 'Every paid plan includes HD streaming and 4K Ultra HD, with simultaneous screens and mobile downloads for offline viewing.',
-  },
-  {
-    q: 'How many channels are included?',
-    a: 'The subscription includes 28,000+ live channels, including sports, movies and international content, with 99.9% uptime servers and UK-based support.',
-  },
-] as const;

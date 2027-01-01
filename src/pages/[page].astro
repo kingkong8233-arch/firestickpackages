@@ -1,0 +1,55 @@
+---
+/** Static pages copied in full from firestickpackagesstore.uk:
+ *  /about/ /faq/ /contact/ /terms-conditions/ /privacy-policy/ /disclaimer/
+ *  Content lives in src/data/site-content.json (SSG pre-rendered). */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE_CONFIG } from '../config/site';
+import content from '../data/site-content.json';
+
+export function getStaticPaths() {
+  return Object.values(content.pages).map((page) => ({
+    params: { page: page.slug },
+    props: { page },
+  }));
+}
+
+const { page } = Astro.props;
+const jsonLd =
+  page.slug === 'faq'
+    ? [
+        {
+          '@context': 'https://schema.org',
+          '@type': 'FAQPage',
+          mainEntity: content.faqs.map((f) => ({
+            '@type': 'Question',
+            name: f.q,
+            acceptedAnswer: { '@type': 'Answer', text: f.a },
+          })),
+        },
+      ]
+    : page.slug === 'contact'
+      ? [
+          {
+            '@context': 'https://schema.org',
+            '@type': 'ContactPage',
+            name: page.pageTitle,
+            url: `${SITE_CONFIG.url}/contact/`,
+          },
+        ]
+      : [];
+---
+
+<BaseLayout
+  title={page.pageTitle}
+  description={page.description}
+  keywords={page.keywords}
+  ogTitle={page.ogTitle}
+  ogDescription={page.ogDescription}
+  jsonLd={jsonLd}
+>
+  <main>
+    <section class="page-section">
+      <div class="wrap prose" set:html={page.bodyHtml} />
+    </section>
+  </main>
+</BaseLayout>

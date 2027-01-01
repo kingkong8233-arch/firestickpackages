@@ -1,21 +1,14 @@
 ---
-/**
- * Blog articles — one static HTML page per post via getStaticPaths (SSG),
- * each with its own title, meta description, canonical and Article schema.
- */
+/** Blog article — full text copied from firestickpackagesstore.uk (SSG). */
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { SITE_CONFIG } from '../../config/site';
-import { posts, type Post } from '../../data/content';
+import content from '../../data/site-content.json';
 
 export function getStaticPaths() {
-  return posts.map((post) => ({ params: { slug: post.slug }, props: { post } }));
+  return content.posts.map((post) => ({ params: { slug: post.slug }, props: { post } }));
 }
 
-interface Props {
-  post: Post;
-}
 const { post } = Astro.props;
-
 const jsonLd = [
   {
     '@context': 'https://schema.org',
@@ -23,29 +16,29 @@ const jsonLd = [
     headline: post.title,
     description: post.description,
     image: `${SITE_CONFIG.url}${post.img}`,
+    datePublished: post.dateISO,
+    author: { '@type': 'Organization', name: SITE_CONFIG.name },
+    publisher: { '@type': 'Organization', name: SITE_CONFIG.name },
     mainEntityOfPage: `${SITE_CONFIG.url}/blog/${post.slug}/`,
-    publisher: { '@type': 'Organization', name: SITE_CONFIG.name, url: `${SITE_CONFIG.url}/` },
   },
   {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
     itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_CONFIG.url}/` },
-      { '@type': 'ListItem', position: 2, name: 'Blog', item: `${SITE_CONFIG.url}/#blog` },
-      {
-        '@type': 'ListItem',
-        position: 3,
-        name: post.title,
-        item: `${SITE_CONFIG.url}/blog/${post.slug}/`,
-      },
+      { '@type': 'ListItem', position: 2, name: 'Blog', item: `${SITE_CONFIG.url}/blog/` },
+      { '@type': 'ListItem', position: 3, name: post.title, item: `${SITE_CONFIG.url}/blog/${post.slug}/` },
     ],
   },
 ];
 ---
 
 <BaseLayout
-  title={`${post.title} | Firestick Packages`}
+  title={post.pageTitle}
   description={post.description}
+  keywords={post.keywords}
+  ogTitle={post.ogTitle}
+  ogDescription={post.ogDescription}
   image={post.img}
   imageAlt={post.alt}
   type="article"
@@ -55,20 +48,26 @@ const jsonLd = [
     <section>
       <div class="wrap">
         <article class="article">
-          <a class="backlink" href="/#blog">← Blog &amp; Articles</a>
+          <a class="backlink" href="/blog/">← Our Blog</a>
           <h1>{post.title}</h1>
-          <p class="lead">{post.text}</p>
-          <img
-            src={post.img}
-            alt={post.alt}
-            width={post.width}
-            height={post.height}
-            loading="eager"
-            decoding="async"
-          />
-          {post.body.map((paragraph) => <p>{paragraph}</p>)}
+          <p class="post-meta">
+            <a href={`/blog/category/${post.category.toLowerCase()}/`}>{post.category}</a>
+            · <time datetime={post.dateISO}>{post.dateDisplay}</time>
+          </p>
+          <img src={post.img} alt={post.alt} width="1200" height="675" decoding="async" />
+          {post.lead && <p class="article-lead">{post.lead}</p>}
+          <div class="prose" set:html={post.bodyHtml} />
+          <hr class="article-hr" />
+          <h3>Comments ({post.comments})</h3>
+          <p>No comments yet. Be the first to share your thoughts!</p>
           <p>
-            <a class="btn btn-blue" href="/#pricing">View Packages</a>
+            <button
+              class="btn btn-blue"
+              type="button"
+              data-whatsapp={`Hi, I have a question about "${post.title}".`}
+            >
+              Ask us on WhatsApp
+            </button>
           </p>
         </article>
       </div>

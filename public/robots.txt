@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://firestickpackages.vercel.app/sitemap-index.xml
+Sitemap: https://firestickpackagesstore.co.uk/sitemap-index.xml

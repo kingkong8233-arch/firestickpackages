@@ -7,7 +7,9 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Hero3D from '../components/Hero3D.astro';
 import { SITE_CONFIG } from '../config/site';
-import { features, plans, devices, posts, faqs } from '../data/content';
+import { features, plans, devices, posts } from '../data/content';
+import siteContent from '../data/site-content.json';
+const faqs = siteContent.faqs;
 
 const icons: Record<string, string> = {
   bolt: '<path d="M13 2 4 14h6l-1 8 9-12h-6l1-8z"/>',
@@ -21,9 +23,10 @@ const icons: Record<string, string> = {
   download: '<path d="M12 3v12m0 0 5-5m-5 5-5-5M4 21h16"/>',
 };
 
-const title = 'Firestick Packages - Unlock 1000+ Channels, Sports & Movies';
-const description =
-  'Premium UK IPTV subscription for Amazon Fire Stick: 28,000+ live channels, sports & movies in HD and 4K Ultra HD. Free 24-hour trial, instant activation, UK-based support.';
+// Title, description, keywords and Open Graph copied exactly from
+// firestickpackagesstore.uk (see src/data/site-content.json).
+const title = siteContent.site.homeTitle;
+const description = siteContent.site.homeDescription;
 
 const jsonLd = [
   {
@@ -60,7 +63,7 @@ const jsonLd = [
 ];
 ---
 
-<BaseLayout title={title} description={description} jsonLd={jsonLd}>
+<BaseLayout title={title} description={description} keywords={siteContent.site.keywords} ogTitle={siteContent.site.ogTitle} ogDescription={siteContent.site.ogDescription} jsonLd={jsonLd}>
   <main id="home">
     <div class="hero">
       <div class="wrap hero-grid">
@@ -72,7 +75,7 @@ const jsonLd = [
             <button
               class="btn btn-outline"
               type="button"
-              data-whatsapp="Hi, I would like to start the free 24-hour trial."
+              data-whatsapp="Hi, I want to start the 24 hours free trial."
             >
               Start Free Trial
             </button>
@@ -127,7 +130,7 @@ const jsonLd = [
           <button
             class="btn btn-blue"
             type="button"
-            data-whatsapp="Hi, I would like to buy the Amazon Fire Stick 4K package."
+            data-whatsapp="Hi, I want to buy the Fire Stick 4K package."
           >
             Buy Now
           </button>
@@ -144,7 +147,7 @@ const jsonLd = [
       <div class="wrap split">
         <img
           src="/images/sports.jpg"
-          alt="Football stadium during a live match"
+          alt="Sports Subscription"
           width="1200"
           height="800"
           loading="lazy"
@@ -155,7 +158,7 @@ const jsonLd = [
           <h2 id="best-title">Best UK IPTV Subscription</h2>
           <p class="channels">28,000+ CHANNELS</p>
           <p class="lead">
-            Welcome to firestickpackagesstore.uk, the UK's leading IPTV provider. Stream 28,000+
+            Welcome to firestickpackagesstore.co.uk, the UK's leading IPTV provider. Stream 28,000+
             live channels including Sky Sports, BT Sport, movies, and international content in 4K
             Ultra HD quality with 99.9% uptime and zero buffering.
           </p>
@@ -165,7 +168,7 @@ const jsonLd = [
           <button
             class="btn btn-blue"
             type="button"
-            data-whatsapp="Hi, I would like to buy a UK IPTV subscription."
+            data-whatsapp="Hi, I want to buy a Firestick package."
           >
             ● Buy Now ●
           </button>
@@ -196,7 +199,7 @@ const jsonLd = [
                 <button
                   class="btn btn-blue"
                   type="button"
-                  data-whatsapp={`Hi, I would like the ${p.name} (${p.price}, ${p.duration}) package.`}
+                  data-whatsapp={p.whatsapp}
                 >
                   {p.cta}
                 </button>
@@ -215,7 +218,7 @@ const jsonLd = [
           {
             posts.map((p) => (
               <article class="post">
-                <a href={`/blog/${p.slug}/`}>
+                <a href="/blog/">
                   <img
                     src={p.img}
                     alt={p.alt}
@@ -226,20 +229,17 @@ const jsonLd = [
                   />
                 </a>
                 <div>
-                  <h3>
-                    <a href={`/blog/${p.slug}/`} style="text-decoration:none">
-                      {p.title}
-                    </a>
-                  </h3>
+                  <h3>{p.title}</h3>
                   <p>{p.text}</p>
-                  <a class="readmore" href={`/blog/${p.slug}/`}>
-                    READ MORE →
-                  </a>
+                  <a class="readmore" href="/blog/">READ MORE</a>
                 </div>
               </article>
             ))
           }
         </div>
+        <p style="margin-top:30px">
+          <a class="btn btn-outline" href="/blog/">View all blog articles</a>
+        </p>
       </div>
     </section>
 

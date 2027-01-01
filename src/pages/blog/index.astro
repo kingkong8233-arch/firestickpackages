@@ -1,0 +1,73 @@
+---
+/** Blog index — all 12 articles copied from firestickpackagesstore.uk/blog/ */
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { SITE_CONFIG } from '../../config/site';
+import content from '../../data/site-content.json';
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Blog',
+    name: content.site.blogTitle,
+    description: content.site.blogDescription,
+    url: `${SITE_CONFIG.url}/blog/`,
+    blogPost: content.posts.map((p) => ({
+      '@type': 'BlogPosting',
+      headline: p.title,
+      url: `${SITE_CONFIG.url}/blog/${p.slug}/`,
+      datePublished: p.dateISO,
+    })),
+  },
+];
+---
+
+<BaseLayout
+  title={content.site.blogTitle}
+  description={content.site.blogDescription}
+  keywords={content.site.keywords}
+  ogTitle={content.site.ogTitle}
+  ogDescription={content.site.ogDescription}
+  jsonLd={jsonLd}
+>
+  <main>
+    <section>
+      <div class="wrap">
+        <h1 class="page-h1">Our Blog</h1>
+        <p class="lead">Read the latest news and updates</p>
+        <nav class="cat-nav" aria-label="Blog categories">
+          <a class="active" href="/blog/">All Categories</a>
+          {
+            content.categories.map((c) => (
+              <a href={`/blog/category/${c.slug}/`}>{c.name}</a>
+            ))
+          }
+        </nav>
+        <div class="blog-grid">
+          {
+            content.posts.map((p) => (
+              <article class="post">
+                <a href={`/blog/${p.slug}/`}>
+                  <img src={p.img} alt={p.alt} width="1200" height="675" loading="lazy" decoding="async" />
+                </a>
+                <div>
+                  <p class="post-meta">
+                    {p.category} · {p.dateDisplay}
+                  </p>
+                  <h3>
+                    <a href={`/blog/${p.slug}/`} style="text-decoration:none">
+                      {p.title}
+                    </a>
+                  </h3>
+                  {p.excerpt && <p>{p.excerpt}</p>}
+                  <a class="readmore" href={`/blog/${p.slug}/`}>
+                    Read More →
+                  </a>
+                </div>
+              </article>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+  </main>
+</BaseLayout>

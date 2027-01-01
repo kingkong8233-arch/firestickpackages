@@ -16,6 +16,9 @@ interface Props {
   image?: string;
   imageAlt?: string;
   type?: 'website' | 'article';
+  keywords?: string;
+  ogTitle?: string;
+  ogDescription?: string;
   /** Extra JSON-LD objects to embed (Product, FAQPage, Article, ...). */
   jsonLd?: Record<string, unknown>[];
 }
@@ -26,6 +29,9 @@ const {
   image = '/images/sports.jpg',
   imageAlt = 'Football stadium during a live match',
   type = 'website',
+  keywords,
+  ogTitle,
+  ogDescription,
   jsonLd = [],
 } = Astro.props;
 
@@ -42,15 +48,16 @@ const ogImage = new URL(image, SITE_CONFIG.url).href;
     <meta name="theme-color" content="#050505" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    {keywords && <meta name="keywords" content={keywords} />}
     <meta name="robots" content="index, follow" />
     <link rel="canonical" href={canonical} />
-    <link rel="icon" href="data:," />
+    <link rel="icon" type="image/png" href="/images/favicon.png" />
 
     <!-- Open Graph -->
     <meta property="og:type" content={type} />
     <meta property="og:site_name" content={SITE_CONFIG.name} />
-    <meta property="og:title" content={title} />
-    <meta property="og:description" content={description} />
+    <meta property="og:title" content={ogTitle ?? title} />
+    <meta property="og:description" content={ogDescription ?? description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={ogImage} />
     <meta property="og:image:alt" content={imageAlt} />
@@ -117,6 +124,28 @@ const ogImage = new URL(image, SITE_CONFIG.url).href;
             );
           }
         });
+      });
+      document.querySelectorAll('[data-email-link]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          if (config.email.indexOf('@') > -1) window.location.href = 'mailto:' + config.email;
+          else showToast('New email coming soon — it will appear here as ' + config.email + ' until updated.');
+        });
+      });
+      document.querySelectorAll('[data-contact-form]').forEach((form) => {
+        form.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const fd = new FormData(form);
+          const subject = fd.get('subject') || 'Website enquiry';
+          const body = 'Name: ' + (fd.get('name') || '') + '\nEmail: ' + (fd.get('email') || '') + '\n\n' + (fd.get('message') || '');
+          if (config.email.indexOf('@') > -1) {
+            window.location.href = 'mailto:' + config.email + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+          } else {
+            showToast('New email coming soon — your message will be sendable here once ' + config.email + ' is replaced.');
+          }
+        });
+      });
+      document.querySelectorAll('.faq-question').forEach((btn) => {
+        btn.addEventListener('click', () => btn.closest('.faq-item')?.classList.toggle('active'));
       });
       const emailBtn = document.getElementById('emailBtn');
       if (emailBtn) {

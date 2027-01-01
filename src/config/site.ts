@@ -7,8 +7,8 @@
  * ============================================================
  */
 export const SITE_CONFIG = {
-  name: 'Firestick Packages Store',
-  url: 'https://firestickpackages.vercel.app',
+  name: 'IP TV Packages Amazon Firestick',
+  url: 'https://firestickpackagesstore.co.uk',
   phoneDisplay: '[NEW NUMBER]',
   whatsappNumber: '',
   email: '[NEW EMAIL]',

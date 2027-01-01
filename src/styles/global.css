@@ -113,3 +113,46 @@ dialog p{color:var(--muted);line-height:1.75}
 .article p{color:var(--muted);font-size:1.08rem;line-height:1.85}
 .backlink{color:var(--cyan);font-weight:700;text-decoration:none}
 
+
+/* Copied content pages (about/faq/contact/legal) + blog articles */
+.page-h1{font-size:clamp(2.2rem,5vw,3.6rem);margin-bottom:12px}
+.page-section{padding:64px 0}
+.prose{max-width:860px}
+.prose .legal-page{padding:0}
+.prose h1{font-size:clamp(2.2rem,5vw,3.4rem);margin-bottom:12px}
+.prose h2{font-size:clamp(1.4rem,3vw,1.9rem);text-transform:none;margin:34px 0 12px}
+.prose h3{font-size:1.2rem;margin:26px 0 10px}
+.prose p,.prose li{color:var(--muted);font-size:1.05rem;line-height:1.8}
+.prose ul,.prose ol{padding-left:22px;display:grid;gap:8px}
+.prose a{color:var(--cyan)}
+.prose strong{color:var(--text)}
+.prose .legal-date{color:var(--cyan);font-weight:600}
+.prose .legal-footer{margin-top:40px}
+.prose table{width:100%;border-collapse:collapse;margin:20px 0;display:block;overflow-x:auto}
+.prose th,.prose td{border:1px solid var(--line);padding:10px 12px;text-align:left;color:var(--muted);line-height:1.6}
+.prose th{color:var(--text);background:var(--panel)}
+.prose blockquote{border-left:4px solid var(--blue);margin:20px 0;padding:4px 0 4px 18px;color:var(--muted);line-height:1.8}
+.prose .faq-list{display:grid;gap:12px;margin-top:24px}
+.prose .faq-category-title{color:var(--cyan);font-weight:800;letter-spacing:.06em;text-transform:uppercase;margin:26px 0 2px}
+.prose .faq-item{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.prose .faq-question{width:100%;display:flex;justify-content:space-between;align-items:center;gap:14px;background:none;border:0;color:var(--text);font:inherit;font-weight:700;font-size:1.02rem;text-align:left;padding:18px 20px;cursor:pointer;min-height:52px}
+.prose .faq-icon::before{content:"+";color:var(--cyan);font-size:1.3rem}
+.prose .faq-item.active .faq-icon::before{content:"−"}
+.prose .faq-answer{display:none;padding:0 20px 18px}
+.prose .faq-item.active .faq-answer{display:block}
+.prose .faq-answer p{margin:0}
+.contact-form{display:grid;gap:16px;max-width:640px;margin-top:24px}
+.contact-form label{display:grid;gap:6px;font-weight:600}
+.contact-form input[type="text"],.contact-form input[type="email"],.contact-form textarea{background:var(--panel);border:1px solid var(--line);border-radius:8px;color:var(--text);padding:13px 14px;font:inherit;width:100%}
+.contact-form .btn{justify-self:start}
+.cat-nav{display:flex;flex-wrap:wrap;gap:10px;margin:28px 0 6px}
+.cat-nav a{border:1px solid var(--line);background:var(--panel);padding:9px 16px;border-radius:999px;font-weight:600;text-decoration:none}
+.cat-nav a.active{background:var(--blue);border-color:var(--blue);color:#fff}
+.post-meta{color:var(--cyan);font-weight:600;font-size:.9rem;margin:0 0 8px}
+.post-meta a{color:var(--cyan)}
+.article-lead{font-style:italic;border-left:4px solid var(--blue);padding-left:18px}
+.article-hr{border:0;border-top:1px solid var(--line);margin:44px 0 28px}
+.footer-links{display:flex;flex-wrap:wrap;gap:8px 22px}
+.footer-links a{color:var(--muted);text-decoration:none;font-weight:600;padding:6px 0}
+.footer-brand p{margin:10px 0 0}
+@media(max-width:760px){.foot{flex-direction:column;align-items:flex-start}}

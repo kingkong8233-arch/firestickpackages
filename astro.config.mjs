@@ -18,7 +18,7 @@ import sitemap from '@astrojs/sitemap';
 export default defineConfig({
   // Canonical production URL — drives canonical tags, Open Graph URLs
   // and the generated sitemap. Update this if the domain changes.
-  site: 'https://firestickpackages.vercel.app',
+  site: 'https://firestickpackagesstore.co.uk',
 
   // 'static' = SSG for every route (default, best for SEO + Core Web Vitals).
   output: 'static',

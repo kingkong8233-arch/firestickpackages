@@ -4,7 +4,13 @@ Astro rebuild of the Firestick Packages store, set up for best SEO practices:
 **SSG by default** (every page pre-rendered to static HTML at build time),
 with **SSR ready** via the Vercel adapter when a route ever needs it.
 
-Production URL: https://firestickpackages.vercel.app
+Production domain: https://firestickpackagesstore.co.uk — this is the
+canonical site URL used for canonical tags, Open Graph URLs and the sitemap
+(`site` in `astro.config.mjs`, `url` in `src/config/site.ts`).
+
+Deploy preview on Vercel at firestickpackages.vercel.app; the production
+domain firestickpackagesstore.co.uk is to be connected via DNS by the owner
+(no DNS changes are made from this repo).
 
 ## Commands
 
@@ -54,6 +60,12 @@ src/
   components/           Header, Footer, Hero3D (Three.js island)
   scripts/hero3d.ts     lazy Three.js scene
   pages/index.astro     homepage
-  pages/blog/[slug].astro    static blog article pages
+  pages/[page].astro    about / faq / contact / terms / privacy / disclaimer
+  pages/blog/index.astro           blog index (all 12 articles)
+  pages/blog/[slug].astro          static blog article pages
+  pages/blog/category/[category].astro  tutorials/news/reviews/education/politics
+  data/site-content.json  ALL content copied from firestickpackagesstore.uk:
+                          every page + blog article in full, titles, meta
+                          descriptions, keywords and Open Graph tags
 public/                 robots.txt + images
 ```
