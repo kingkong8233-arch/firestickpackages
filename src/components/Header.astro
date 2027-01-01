@@ -1,0 +1,23 @@
+---
+import { SITE_CONFIG } from '../config/site';
+---
+
+<header>
+  <div class="wrap nav">
+    <a class="logo logo-row" href="/" aria-label="IP TV Packages Amazon Firestick — home">
+      <span class="flame" aria-hidden="true"><i></i></span>
+      <span><small>IP TV PACKAGES</small><strong>AMAZON FIRESTICK</strong></span>
+    </a>
+    <nav class="main" aria-label="Main">
+      <a class="active" href="/">Home</a>
+      <a href="/#pricing">Pricing</a>
+      <a href="/#blog">Blog</a>
+      <a href="/#contact">Contact</a>
+    </nav>
+    <div class="head-contact" aria-label="Contact details">
+      <span>WhatsApp: <b>{SITE_CONFIG.phoneDisplay}</b></span>
+      <span>Email: <b>{SITE_CONFIG.email}</b></span>
+    </div>
+    <a class="btn btn-blue" href="/#contact">Contact</a>
+  </div>
+</header>

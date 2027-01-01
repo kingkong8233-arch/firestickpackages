@@ -1,1 +1,22 @@
-{"dependencies":{"next":"^15.1.0","react":"^19.0.0","react-dom":"^19.0.0","three":"^0.170.0"},"name":"firestick-packages-store","private":true,"scripts":{"build":"next build","dev":"next dev","start":"next start"},"version":"1.0.0"}
+{
+  "name": "firestickpackages",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Firestick Packages - Unlock 1000+ Channels, Sports & Movies. Premium UK IPTV subscription with 28,000+ live channels in 4K.",
+  "engines": {
+    "node": ">=18.17.0"
+  },
+  "scripts": {
+    "astro": "astro",
+    "build": "astro build",
+    "dev": "astro dev",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.2.1",
+    "@astrojs/vercel": "^8.0.0",
+    "astro": "^5.0.0",
+    "three": "^0.170.0"
+  }
+}

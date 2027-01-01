@@ -1,0 +1,13 @@
+---
+import { SITE_CONFIG } from '../config/site';
+const year = new Date().getFullYear();
+---
+
+<footer>
+  <div class="wrap foot">
+    <span>© {year} Firestick Packages Store — IP TV Packages, Amazon Firestick.</span>
+    <span>
+      WhatsApp: <b>{SITE_CONFIG.phoneDisplay}</b> · Email: <b>{SITE_CONFIG.email}</b>
+    </span>
+  </div>
+</footer>

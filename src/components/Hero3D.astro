@@ -1,0 +1,43 @@
+---
+/**
+ * Three.js hero island. The markup below is static HTML (SSG); the 3D code
+ * is a separate JS chunk that only downloads + hydrates when the hero is
+ * about to scroll into view, so it never blocks first paint or SEO.
+ */
+---
+
+<div class="stage" id="stage">
+  <canvas id="scene" aria-label="Interactive 3D TV and Fire Stick — drag to rotate"></canvas>
+  <div class="stage-fallback">
+    <img src="/images/firestick.png" alt="Amazon Fire TV Stick 4K" width="528" height="472" />
+  </div>
+  <div class="stage-controls">
+    <button type="button" id="viewFront" aria-pressed="false">Front view</button>
+    <button type="button" id="viewAngle" aria-pressed="true">Angle view</button>
+    <button type="button" id="motionToggle" aria-pressed="true">Pause motion</button>
+  </div>
+</div>
+
+<script>
+  const stage = document.getElementById('stage');
+  if (stage) {
+    const load = () =>
+      import('../scripts/hero3d')
+        .then((mod) => mod.initHero3D(stage))
+        .catch(() => stage.classList.add('no-webgl'));
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver(
+        (entries) => {
+          if (entries.some((e) => e.isIntersecting)) {
+            io.disconnect();
+            load();
+          }
+        },
+        { rootMargin: '200px' }
+      );
+      io.observe(stage);
+    } else {
+      load();
+    }
+  }
+</script>
